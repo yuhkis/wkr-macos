@@ -8,7 +8,7 @@ enum AppVersion {
     static let name = "WKR macOS v1"
     static let supportsPractice = false
     #else
-    static let release = "0.8.0-public.beta.8"
+    static let release = "0.8.0-public.beta.9"
     static let bundleIdentifier = "io.github.yuhkis.wkr-macos.public"
     static let name = "WKR macOS v2 Public Beta"
     static let supportsPractice = true

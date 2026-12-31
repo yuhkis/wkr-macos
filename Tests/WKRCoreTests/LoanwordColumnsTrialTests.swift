@@ -28,13 +28,13 @@ final class LoanwordColumnsTrialTests: XCTestCase {
         WKRLayout.rules.first { $0.input == keys }
     }
 
-    /// Every row has P/I/O variants. N adds the ぇ column except on the W row.
+    /// Every row has O/I/U variants. N adds the ぇ column except on the W row.
     func testEveryConsonantRowChangesTheKanaOnAllFourColumns() {
         for rules in [WKRLayout.rules, WKRLayout.rulesWithoutSymbolLayer] {
             for row in rows {
                 let root = rules.first { $0.input == [row] }?.kana
                 XCTAssertNotNil(root, row.rawValue)
-                for column in [PhysicalKey.p, .i, .o] {
+                for column in [PhysicalKey.o, .i, .u] {
                     let kana = rules.first { $0.input == [row, column] }?.kana
                     XCTAssertNotNil(kana, "\(row.rawValue)+\(column.rawValue)")
                     XCTAssertNotEqual(kana, root, "\(row.rawValue)+\(column.rawValue)")
@@ -52,7 +52,7 @@ final class LoanwordColumnsTrialTests: XCTestCase {
 
     func testTheDaRowAndTheXRowAreTwinsOnTheSameKeys() {
         let twins: [(PhysicalKey, String, String, String, String)] = [
-            (.p, "でぃ", "deli", "てぃ", "teli"), (.o, "でゅ", "delyu", "てゅ", "telyu"),
+            (.o, "でぃ", "deli", "てぃ", "teli"), (.u, "でゅ", "delyu", "てゅ", "telyu"),
             (.i, "どぅ", "dolu", "とぅ", "tolu"),
             // N is the ぇ column, with each row's available kana.
             (.n, "ぢぇ", "dye", "ふぇ", "fe"),
@@ -72,7 +72,7 @@ final class LoanwordColumnsTrialTests: XCTestCase {
         XCTAssertEqual(rule([.x, .j])?.kana, "ふゅ")
     }
 
-    /// The P column gives kana, not the old two-kana shortcuts. N gives ぇ.
+    /// The O column gives kana, not the old two-kana shortcuts. N gives ぇ.
     func testRowsHaveYaAndYeKanaRatherThanShortcuts() {
         let cases: [(PhysicalKey, String, String)] = [
             (.d, "ちゃ", "tya"), (.f, "にゃ", "nya"), (.g, "ひゃ", "hya"), (.v, "みゃ", "mya"),
@@ -85,17 +85,17 @@ final class LoanwordColumnsTrialTests: XCTestCase {
         }
         for mode in [OutputMode.deferredRomaji, .prefixRomaji] {
             for (row, kana, romaji) in cases {
-                XCTAssertEqual(rule([row, .p])?.kana, kana)
-                XCTAssertEqual(onScreen(actions(typing: [row, .p], mode: mode)), romaji)
+                XCTAssertEqual(rule([row, .o])?.kana, kana)
+                XCTAssertEqual(onScreen(actions(typing: [row, .o], mode: mode)), romaji)
             }
         }
         XCTAssertNil(rule([.w, .n]))
         XCTAssertTrue(WKRLayout.rules.allSatisfy { !["こと", "ので", "はい", "ます", "れる", "わけ", "がい", "ぶん", "ぷろ", "です", "して"].contains($0.kana) })
     }
 
-    /// C keeps its d prefix. X rolls back f for P/I/O, but N keeps f for ふぇ.
+    /// C keeps its d prefix. X rolls back f for O/I/U, but N keeps f for ふぇ.
     func testPrefixModeCostsAreUnchanged() {
-        for key in [PhysicalKey.p, .i, .o] {
+        for key in [PhysicalKey.o, .i, .u] {
             let voiced = actions(typing: [.c, key], mode: .prefixRomaji)
             XCTAssertEqual(voiced.first, .romaji("d"))
             XCTAssertFalse(voiced.contains { if case .backspace = $0 { return true }; return false })
@@ -109,11 +109,11 @@ final class LoanwordColumnsTrialTests: XCTestCase {
     func testDisplacedSequencesStayTypable() {
         let cases: [([PhysicalKey], String)] = [
             // ぢゃ ぢゅ ぢょ: the base kana and a prefixed small kana.
-            ([.c, .k, .q, .p], "dilya"), ([.c, .k, .q, .o], "dilyu"), ([.c, .k, .q, .i], "dilyo"),
+            ([.c, .k, .q, .o], "dilya"), ([.c, .k, .q, .u], "dilyu"), ([.c, .k, .q, .i], "dilyo"),
             // A bare あ-column kana before independent や よ ゆ needs H.
-            ([.f, .h, .p, .l], "nayao"), ([.c, .h, .i], "dayo"), ([.v, .h, .p, .l], "mayao"),
+            ([.f, .h, .o, .l], "nayao"), ([.c, .h, .i], "dayo"), ([.v, .h, .o, .l], "mayao"),
             // ー っ ん are not columns, so the bare kana still takes them directly.
-            ([.f, .y], "na-"), ([.c, .m], "dann"), ([.c, .u], "daltu"),
+            ([.f, .p], "na-"), ([.c, .m], "dann"), ([.c, .y], "daltu"),
             // Words formerly covered by shortcuts remain explicit kana sequences.
             ([.f, .h, .k], "nai"), ([.c, .semicolon, .s, .j], "desu"), ([.s, .k, .d, .semicolon], "shite"),
             ([.v, .h, .k], "mai"), ([.e, .h, .k], "kai"), ([.v, .s, .j], "masu"),

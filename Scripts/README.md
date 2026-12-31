@@ -2,7 +2,7 @@
 
 - `release-certificate-leaf.sha1`: 配布用の自己署名証明書「WKR macOS Release」のSHA-1（公開値）。差し替えは全利用者の権限再許可を伴うため、失効・漏えい時に限る（[design.md](../docs/design.md) 12節）。
 - `build-app.sh`: releaseビルドを`build/WKRPublic.app`へ組み立て、既定ad-hoc署名で検査する。ローカルパスをcompilerのprefix mapで除き、debug情報を生成せずに配布実行ファイルをstripする。インストールはしない。`CONFIGURATION`で構成、`CODESIGN_IDENTITY`で承認済みidentityだけを明示できる。
-- `sync-layout.py --upstream PATH --revision COMMIT`: 公開`wkr-layout`の指定commitから規則と教材を許可リストで取り込む。`--check`は一致検査。`--imported-on YYYY-MM-DD`で取り込み日を指定でき、省略時は同じpinの記録済み日付（新規pinは当日）を使う。開発時だけ`--working-tree`を使えるが、この状態の配布zip作成は拒否する。
+- `sync-layout.py --upstream PATH --revision COMMIT`: 公開`wkr-layout`の指定commitから規則と教材を許可リストで取り込む。配列表の図は同じcommitの上流SVGを参照する。`--check`は一致検査。`--imported-on YYYY-MM-DD`で取り込み日を指定でき、省略時は同じpinの記録済み日付（新規pinは当日）を使う。開発時だけ`--working-tree`を使えるが、この状態の配布zip作成は拒否する。
 - `check-public.py`: Publicの実装に禁止された研究レコーダー・設定・CLI・橋渡しが入っていないこと、生成教材のハッシュと版、設定・保存先がPublic専用であることを検査する。許可した設定には[一時停止状態](../docs/install.md#manual-pause)も含む。全Git履歴の公開監査は別に必要。
 - `package-apps.py` / `make package-all`: cleanなcommitを全履歴監査して3製品をビルドし、固定リストのアプリ本体・`/Applications`へのリンク・LICENSE・導入説明（INSTALL.md）だけをDMGにする。`--product v1|v2|practice`で選択できる。`build/distribution/<アプリ版>/<commit>/<release|adhoc>/`へDMG・manifest.json・SHA256SUMSを出力し、空でない出力先には書かない（DMGはバイト単位で再現しないため）。`CODESIGN_IDENTITY`に配布用の自己署名証明書（名前 `WKR macOS Release` かSHA-1）を明示すると、アプリをhardened runtimeとsecure timestampで、DMGをsecure timestampで署名し、アプリ・DMG・DMG内のアプリの葉証明書が`release-certificate-leaf.sha1`と一致しなければ拒否する。未指定ならad-hoc署名の`-adhoc.dmg`（CI・リハーサル用、配布不可）。DMGを読み取り専用でマウントし、中のアプリが検査済みのビルドと全ファイル一致することと公開ガードの検査を確かめる。`package-public.py` / `make package`はv2だけの互換入口。push・公証・インストール・アップロードはしない。
 - `install-app.sh SOURCE [DEST]`: Public IDだけを許可し、既存の同名アプリを控えてからコピーする。実機での承認範囲内だけで使う。

@@ -2,11 +2,11 @@
 
 3製品のダウンロード版の共通手順は[distribution.md](distribution.md)へ。以下はv2の詳細設定・開発用操作です。
 
-対象はmacOS 14以降・Apple日本語入力（ローマ字入力）・JISキーボードです。公開v2 beta.8のDMGはApple Silicon用です。実機での入力と自動復旧の[確認済み範囲](verification.md)を掲載しています。
+対象はmacOS 14以降・Apple日本語入力（ローマ字入力）・JISキーボードです。公開v2 beta.9のDMGはApple Silicon用です。実機での入力と自動復旧の[確認済み範囲](verification.md)を掲載しています。
 
 ## 1. 入手・ビルド
 
-公開ベータは[公式Release](https://github.com/yuhkis/wkr-macos/releases/tag/v0.8.0-public.beta.8)から入手できます。Apple Developer Programへの加入を前提にせず、次の二つの導入経路を用意します。
+公開ベータは[公式Release](https://github.com/yuhkis/wkr-macos/releases/tag/v0.8.0-public.beta.9)から入手できます。Apple Developer Programへの加入を前提にせず、次の二つの導入経路を用意します。
 
 - アプリDMG: Apple Silicon用の `WKRPublic-<版>-arm64.dmg` を開いてアプリをコピーする（公開済みbeta.5は `WKR-macOS-0.8.0-public.beta.5-arm64-adhoc.zip`）。利用者側のXcodeは必要ありません。専用の自己署名証明書で署名した未公証のアプリなので、初回の個別起動許可が必要です。手順は[distribution.md](distribution.md)。
 - ソースビルド: 下記の手順で自分のMac上にアプリを作る。
@@ -61,7 +61,7 @@ Publicの同名アプリが既にある場合はバックアップ名へ退避�
 
 ## 4. 練習
 
-メニュー「わから v2 を練習する」を選びます。0.5.0では「QWERTYで体験」をABC・英数で使うと練習欄の中だけでかなへ変換します。「WKR・IMEで練習」はWKR v2でひらがなを確定後、もう一度Enterで採点します。独立したWakaraPractice.appも同じ2モードで、変換エンジンを起動しません。
+メニュー「わから v2 を練習する」を選びます。0.6.0では「QWERTYで体験」をABC・英数で使うと練習欄の中だけでかなへ変換します。「WKR・IMEで練習」はWKR v2でひらがなを確定後、もう一度Enterまたは「採点」ボタンで採点します。独立したWakaraPractice.appも同じ2モードで、変換エンジンを起動しません。
 
 ```sh
 open /Applications/WKRPublic.app --args --practice-only
@@ -79,7 +79,7 @@ open /Applications/WKRPublic.app --args --practice-only
 
 入力中の文字を確定してから、メニューの「変換を一時停止」を選びます。WKRは保留中の入力を破棄し、現在の入力ソースのまま通常入力に戻ります。
 
-開発版のv2とv1互換版では、一時停止時にWKRの入力監視を解除します。打鍵頻度の集計も止まります。停止状態はアプリごとに `WKRPaused`（既定はオフ）に保存し、アプリを開き直しても「一時停止中」のままです。メニューの「変換を再開」を選ぶと、安全条件を再確認して監視を作り直します。監視を作れない場合は一時停止を維持します。
+v2 beta.9とv1互換版では、一時停止時にWKRの入力監視を解除します。打鍵頻度の集計も止まります。停止状態はアプリごとに `WKRPaused`（既定はオフ）に保存し、アプリを開き直しても「一時停止中」のままです。メニューの「変換を再開」を選ぶと、安全条件を再確認して監視を作り直します。監視を作れない場合は一時停止を維持します。
 
 終了はメニューの終了項目、またはPublicの作業場で `make stop`。停止コマンドは `WKRPublic` プロセスだけを対象にします。
 

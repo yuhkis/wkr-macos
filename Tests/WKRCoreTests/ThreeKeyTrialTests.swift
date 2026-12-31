@@ -30,16 +30,16 @@ final class ThreeKeyTrialTests: XCTestCase {
     func testTheVuRowAfterWJInEveryMode() {
         let cases: [([PhysicalKey], String)] = [
             ([.w, .j, .h], "va"), ([.w, .j, .k], "vi"), ([.w, .j, .semicolon], "ve"), ([.w, .j, .l], "vo"),
-            ([.w, .j, .p], "vya"), ([.w, .j, .o], "vyu"), ([.w, .j, .i], "vyo"),
+            ([.w, .j, .o], "vya"), ([.w, .j, .u], "vyu"), ([.w, .j, .i], "vyo"),
             // The row's own う column, finished on the spot, and what follows it.
             ([.w, .j, .j], "vu"), ([.w, .j, .j, .r], "vura"), ([.w, .j, .j, .h], "vua"),
             ([.w, .j, .j, .j], "vuu"), ([.w, .j, .j, .w, .j, .j], "vuvu"),
             // ゔ alone, and ゔ before anything that is not a column key.
-            ([.w, .j], "vu"), ([.w, .j, .r], "vura"), ([.w, .j, .m], "vunn"), ([.w, .j, .n], "vuye"), ([.w, .j, .y], "vu-"),
+            ([.w, .j], "vu"), ([.w, .j, .r], "vura"), ([.w, .j, .m], "vunn"), ([.w, .j, .n], "vuye"), ([.w, .j, .p], "vu-"),
             // The old way still works: the small kana prefix is not a column key.
             ([.w, .j, .q, .l], "vulo"),
             // The two-key ゔぁ ゔぃ ゔぇ are gone: the row under `WJ` is the one way in.
-            ([.w, .p], "wyi"), ([.w, .o], "wye"), ([.w, .u], "waltu"),
+            ([.w, .o], "wyi"), ([.w, .u], "wye"), ([.w, .y], "waltu"),
             // わ then う still needs its あ spelled out, as か then う does.
             ([.w, .h, .j], "wau"),
         ]
@@ -52,16 +52,16 @@ final class ThreeKeyTrialTests: XCTestCase {
         }
     }
 
-    /// Q is the small kana row: QP is ゃ, QW is ゎ, and ヵ・ヶ come from conversion.
+    /// Q is the small kana row: QO is ゃ, QW is ゎ, and ヵ・ヶ come from conversion.
     func testQIsARowKeyAndSmallKaKeComeFromConversion() {
         let cases: [([PhysicalKey], String)] = [
-            ([.q], "la"), ([.q, .h], "la"), ([.q, .k], "li"), ([.q, .p], "lya"), ([.q, .w], "lwa"),
+            ([.q], "la"), ([.q, .h], "la"), ([.q, .k], "li"), ([.q, .o], "lya"), ([.q, .w], "lwa"),
             ([.q, .w, .e], "lwaka"), ([.q, .e], "laka"), ([.q, .s], "lasa"),
-            ([.q, .m], "lann"), ([.q, .u], "laltu"), ([.q, .n], "laye"), ([.q, .y], "la-"), ([.q, .q], "lala"),
+            ([.q, .m], "lann"), ([.q, .y], "laltu"), ([.q, .n], "laye"), ([.q, .p], "la-"), ([.q, .q], "lala"),
             // もーつぁると: つ, ぁ, る with no vowel key for the ぁ.
             ([.d, .j, .q, .r, .j], "tularu"),
             // くゎ, and an independent や after ぁ needs H to finish the small row.
-            ([.e, .j, .q, .w], "kulwa"), ([.q, .h, .p, .l], "layao"),
+            ([.e, .j, .q, .w], "kulwa"), ([.q, .h, .o, .l], "layao"),
         ]
         for rules in [WKRLayout.rules, WKRLayout.rulesWithoutSymbolLayer] {
             XCTAssertTrue(rules.allSatisfy { $0.kana != "ヶ" && $0.kana != "ヵ" })
@@ -89,7 +89,7 @@ final class ThreeKeyTrialTests: XCTestCase {
         XCTAssertEqual(long.count, 8)
         XCTAssertTrue(long.allSatisfy { $0.input.count == 3 })
         XCTAssertEqual(Set(long.map { Array($0.input.prefix(2)) }), [[.w, .j]])
-        XCTAssertEqual(Set(long.map { $0.input[2] }), [.h, .k, .j, .semicolon, .l, .p, .o, .i])
+        XCTAssertEqual(Set(long.map { $0.input[2] }), [.h, .k, .j, .semicolon, .l, .o, .u, .i])
         XCTAssertEqual(long.map(\.kana), ["ゔぁ", "ゔぃ", "ゔ", "ゔぇ", "ゔぉ", "ゔゃ", "ゔゅ", "ゔょ"])
         XCTAssertEqual(typed([.e, .k, .h], mode: .prefixRomaji), "kia")
         XCTAssertEqual(typed([.w, .k, .h], mode: .prefixRomaji), "wia")

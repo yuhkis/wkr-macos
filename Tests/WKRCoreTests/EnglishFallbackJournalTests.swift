@@ -32,13 +32,13 @@ final class EnglishFallbackJournalTests: XCTestCase {
 
     /// Independent terminal kana remain recoverable in the memory-only journal.
     func testIndependentYaAndUKeepTheJournalUsable() {
-        let snapshot = journal(typing: [.p, .j]).snapshot(at: 0)
+        let snapshot = journal(typing: [.o, .j]).snapshot(at: 0)
 
-        XCTAssertEqual(snapshot?.keys, [.p, .j])
+        XCTAssertEqual(snapshot?.keys, [.o, .j])
         XCTAssertEqual(snapshot?.romajiCharacterCount, 3)  // `ya` + `u`
         XCTAssertEqual(
             snapshot.map { String($0.keys.map(\.jisCharacter)) },
-            "pj"
+            "oj"
         )
     }
 
@@ -54,20 +54,20 @@ final class EnglishFallbackJournalTests: XCTestCase {
     func testRollbackBranchesStayRecoverable() {
         let cases: [(name: String, keys: [PhysicalKey], count: Int, letters: String)] = [
             // `kya` continues the row's `k`.
-            ("EP", [.e, .p], 3, "ep"),
-            ("EPWP", [.e, .p, .w, .p], 6, "epwp"),  // `kya` + `wyi`, nothing taken back
+            ("EO", [.e, .o], 3, "eo"),
+            ("EOWO", [.e, .o, .w, .o], 6, "eowo"),  // `kya` + `wyi`, nothing taken back
             // `lwa` continues the prefix's `l`, so nothing is taken back here.
-            ("EPQW", [.e, .p, .q, .w], 6, "epqw"),  // `kya` + `lwa`
-            ("AP", [.a, .p], 3, "ap"),  // `gya` continues the row's `g`
+            ("EOQW", [.e, .o, .q, .w], 6, "eoqw"),  // `kya` + `lwa`
+            ("AO", [.a, .o], 3, "ao"),  // `gya` continues the row's `g`
             ("QE", [.q, .e], 3, "qe"),  // `l` + pending `k` continues the prefix's `l`
-            ("QP", [.q, .p], 3, "qp"),  // `lya` likewise
+            ("QO", [.q, .o], 3, "qo"),  // `lya` likewise
             ("WJL", [.w, .j, .l], 2, "wjl"),  // `w` taken back at `J`, then `vo`
             ("WJJ", [.w, .j, .j], 2, "wjj"),  // likewise, then `vu`
-            ("WU", [.w, .u], 5, "wu"),  // `wa` + independent `ltu`
+            ("WY", [.w, .y], 5, "wy"),  // `wa` + independent `ltu`
             ("WJ;", [.w, .j, .semicolon], 2, "wj;"),  // ゔぇ: `w` taken back at `J`, then `ve`
-            ("WP", [.w, .p], 3, "wp"),  // `wyi` continues the row's `w`
+            ("WO", [.w, .o], 3, "wo"),  // `wyi` continues the row's `w`
             // The X row keeps `f` for ふぁ and rolls it back for てぃ.
-            ("XP", [.x, .p], 4, "xp"),  // `teli`
+            ("XO", [.x, .o], 4, "xo"),  // `teli`
         ]
 
         for testCase in cases {

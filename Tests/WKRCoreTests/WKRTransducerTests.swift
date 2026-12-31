@@ -8,8 +8,8 @@ final class WKRTransducerTests: XCTestCase {
             ("EK", [.e, .k], ["ki"]),
             ("ESK", [.e, .s, .k], ["ka", "shi"]),
             ("WER", [.w, .e, .r], ["wa", "ka", "ra"]),
-            ("SP", [.s, .p], ["sha"]),
-            ("DO", [.d, .o], ["tyu"]),
+            ("SO", [.s, .o], ["sha"]),
+            ("DU", [.d, .u], ["tyu"]),
             ("QH", [.q, .h], ["la"]),
         ]
 
@@ -29,7 +29,7 @@ final class WKRTransducerTests: XCTestCase {
     func testSingleKeyRulesTableDriven() {
         let cases: [(PhysicalKey, String)] = [
             (.h, "a"), (.j, "u"), (.k, "i"), (.l, "o"), (.semicolon, "e"),
-            (.m, "nn"), (.u, "ltu"), (.n, "ye"), (.p, "ya"), (.y, "-"), (.slash, "?"), (.shiftedSlash, "/"),
+            (.m, "nn"), (.y, "ltu"), (.n, "ye"), (.o, "ya"), (.u, "yu"), (.i, "yo"), (.p, "-"), (.slash, "?"), (.shiftedSlash, "/"),
         ]
 
         for (key, expected) in cases {
@@ -138,7 +138,7 @@ final class WKRTransducerTests: XCTestCase {
 
     func testFullLayoutSnapshotContainsEveryUniqueNormalizedRule() {
         // The public canonical table has 171 kana-only rules.
-        XCTAssertEqual(WKRLayout.layoutVersion, "2.0.0-beta.5")
+        XCTAssertEqual(WKRLayout.layoutVersion, "2.0.0-beta.6")
         XCTAssertEqual(WKRLayout.rules.count, 171)
         XCTAssertTrue(WKRLayout.rules.allSatisfy { if case .romaji = $0.action { return true }; return false })
 
@@ -337,8 +337,8 @@ final class WKRTransducerTests: XCTestCase {
             ("WJ QK", [.w, .j, .q, .k], "vuli"),      // ゔぃ
             ("WJ T;", [.w, .j, .q, .semicolon], "vule"),  // ゔぇ
             ("WJ TL", [.w, .j, .q, .l], "vulo"),      // ゔぉ
-            ("WJ QP", [.w, .j, .q, .p], "vulya"),     // ゔゃ
-            ("WJ QO", [.w, .j, .q, .o], "vulyu"),     // ゔゅ
+            ("WJ QO", [.w, .j, .q, .o], "vulya"),     // ゔゃ
+            ("WJ QU", [.w, .j, .q, .u], "vulyu"),     // ゔゅ
             ("WJ QI", [.w, .j, .q, .i], "vulyo"),     // ゔょ
         ]
 
@@ -402,11 +402,11 @@ final class WKRTransducerTests: XCTestCase {
     func testEveryBaseVowelAcceptsAFollowingSmallKana() {
         let bases: [(PhysicalKey, String)] = [
             (.h, "a"), (.k, "i"), (.j, "u"), (.semicolon, "e"), (.l, "o"),
-            (.p, "ya"), (.o, "yu"), (.i, "yo"),
+            (.o, "ya"), (.u, "yu"), (.i, "yo"),
         ]
         let smalls: [(PhysicalKey, String)] = [
             (.h, "la"), (.k, "li"), (.j, "lu"), (.semicolon, "le"), (.l, "lo"),
-            (.p, "lya"), (.o, "lyu"), (.i, "lyo"),
+            (.o, "lya"), (.u, "lyu"), (.i, "lyo"),
         ]
 
         for (baseKey, baseRomaji) in bases {
@@ -455,7 +455,7 @@ final class WKRTransducerTests: XCTestCase {
         XCTAssertEqual(removed.count, 14)
         XCTAssertEqual(SyntheticSymbolRules.rules.count - SyntheticSymbolRules.withoutUnicode.count, 14)
         XCTAssertTrue(SyntheticSymbolRules.withoutUnicode.allSatisfy { if case .romaji = $0.action { return true }; return false })
-        XCTAssertTrue(SyntheticSymbolRules.withoutUnicode.contains { $0.input == [.e, .p] && $0.kana == "きゃ" })
+        XCTAssertTrue(SyntheticSymbolRules.withoutUnicode.contains { $0.input == [.e, .o] && $0.kana == "きゃ" })
     }
 
     func testSyntheticUnicodeFilteringKeepsRomajiArrows() {
@@ -487,10 +487,10 @@ final class WKRTransducerTests: XCTestCase {
     }
 
     func testSyntheticUnicodeFilteringKeepsKanaColumnVariants() {
-        // SP = しゃ and EP = きゃ are kana variants, independent of the fixture symbols.
+        // SO = しゃ and EO = きゃ are kana variants, independent of the fixture symbols.
         let cases: [(keys: [PhysicalKey], last: SyntheticAction)] = [
-            ([.s, .p], .romaji("ha")),
-            ([.e, .p], .romaji("ya")),
+            ([.s, .o], .romaji("ha")),
+            ([.e, .o], .romaji("ya")),
         ]
 
         for testCase in cases {
@@ -529,8 +529,8 @@ final class WKRTransducerTests: XCTestCase {
         ]
         let suffixes: [(PhysicalKey, SyntheticAction)] = [
             (.m, .romaji("nn")),
-            (.u, .romaji("ltu")),
-            (.y, .romaji("-")),
+            (.y, .romaji("ltu")),
+            (.p, .romaji("-")),
             (.slash, .romaji("?")),
             (.shiftedSlash, .romaji("/")),
         ]
@@ -575,8 +575,8 @@ final class WKRTransducerTests: XCTestCase {
             // や・ゆ・よ must appear on the first keystroke like あ・い・う・え・お,
             // so the whole output is streamed and one kana is taken back when
             // the postfix small-kana branch follows.
-            ("P", [.p], [[.romaji("ya")]]),
-            ("O", [.o], [[.romaji("yu")]]),
+            ("O", [.o], [[.romaji("ya")]]),
+            ("U", [.u], [[.romaji("yu")]]),
             ("I", [.i], [[.romaji("yo")]]),
             // The X row keeps streaming one letter, because ふぁ / ふぃ / ふゅ /
             // ふぇ / ふぉ all continue it.
@@ -708,7 +708,7 @@ final class WKRTransducerTests: XCTestCase {
     /// computation and `testNoRuleTakesBackAComposedKana`.
     func testPrefixModeDeletesDisplayedUnitsNotRawLetters() {
         let cases: [(name: String, keys: [PhysicalKey], expected: [SyntheticAction])] = [
-            ("XP", [.x, .p], [.romaji("f"), .backspace(count: 1), .romaji("teli")]),
+            ("XO", [.x, .o], [.romaji("f"), .backspace(count: 1), .romaji("teli")]),
             ("WJ;", [.w, .j, .semicolon], [.romaji("w"), .backspace(count: 1), .romaji("v"), .romaji("e")]),
         ]
 
@@ -723,7 +723,7 @@ final class WKRTransducerTests: XCTestCase {
     }
 
     /// The first keystroke has to produce visible feedback for every root,
-    /// including the independent P = や. A synthetic prefix is checked separately.
+    /// including the independent O = や. A synthetic prefix is checked separately.
     func testPrefixModeShowsSomethingOnTheFirstKeystroke() {
         var rootKeys: [PhysicalKey] = []
         var seen = Set<PhysicalKey>()
@@ -746,7 +746,7 @@ final class WKRTransducerTests: XCTestCase {
         // Kana that a single letter cannot display are streamed in full.
         let wholeOutputRoots: [(PhysicalKey, String)] = [
             (.h, "a"), (.k, "i"), (.j, "u"), (.semicolon, "e"), (.l, "o"),
-            (.p, "ya"), (.o, "yu"), (.i, "yo"),
+            (.o, "ya"), (.u, "yu"), (.i, "yo"),
         ]
         for (key, expected) in wholeOutputRoots {
             let engine = WKRTransducer(mode: .prefixRomaji)
@@ -767,10 +767,10 @@ final class WKRTransducerTests: XCTestCase {
     func testPrefixModeRollbackInventoryIsExactlyTheDeclaredRules() {
         let expectedRollbacks: Set<String> = [
             // X retains f for ふ kana and replaces it for the て loanword columns.
-            "xp-thi", "xo-thu", "xi-twu",
+            "xo-thi", "xu-thu", "xi-twu",
             // WJ replaces the w prefix with v; every third key shares that rollback.
             "wj-vu", "wjh-va", "wjk-vi", "wjj-vu", "wjsemicolon-ve", "wjl-vo",
-            "wjp-vya", "wjo-vyu", "wji-vyo",
+            "wjo-vya", "wju-vyu", "wji-vyo",
         ]
 
         var actualRollbacks: Set<String> = []
@@ -819,26 +819,26 @@ final class WKRTransducerTests: XCTestCase {
 
     func testPrefixModeRepresentativeRollbacks() {
         let cases: [(name: String, keys: [PhysicalKey], expected: [SyntheticAction])] = [
-            ("EP", [.e, .p], [.romaji("k"), .romaji("ya")]),
+            ("EO", [.e, .o], [.romaji("k"), .romaji("ya")]),
             ("PJ", [.p, .j], [.romaji("z"), .romaji("j")]),
-            ("WP", [.w, .p], [.romaji("w"), .romaji("yi")]),
-            ("WO", [.w, .o], [.romaji("w"), .romaji("ye")]),
+            ("WO", [.w, .o], [.romaji("w"), .romaji("yi")]),
+            ("WU", [.w, .u], [.romaji("w"), .romaji("ye")]),
             ("WI", [.w, .i], [.romaji("w"), .romaji("ho")]),
             ("Q,", [.q, .comma], [.romaji("l"), .backspace(count: 1), .unicode("，")]),
             ("PShift1", [.p, .shiftedDigit1], [.romaji("z"), .backspace(count: 1), .unicode("●")]),
             ("XH", [.x, .h], [.romaji("f"), .romaji("a")]),
-            ("XP", [.x, .p], [.romaji("f"), .backspace(count: 1), .romaji("teli")]),
+            ("XO", [.x, .o], [.romaji("f"), .backspace(count: 1), .romaji("teli")]),
             // ゔ waits for a third key, so only the shared letter shows.
             ("WJ", [.w, .j], [.romaji("w"), .backspace(count: 1), .romaji("v")]),
             ("WJL", [.w, .j, .l], [.romaji("w"), .backspace(count: 1), .romaji("v"), .romaji("o")]),
             ("WJJ", [.w, .j, .j], [.romaji("w"), .backspace(count: 1), .romaji("v"), .romaji("u")]),
             ("WJR", [.w, .j, .r], [.romaji("w"), .backspace(count: 1), .romaji("v"), .romaji("u"), .romaji("r")]),
-            ("AP", [.a, .p], [.romaji("g"), .romaji("ya")]),
+            ("AO", [.a, .o], [.romaji("g"), .romaji("ya")]),
             ("QE", [.q, .e], [.romaji("l"), .romaji("a"), .romaji("k")]),
             ("QW", [.q, .w], [.romaji("l"), .romaji("wa")]),
             ("QE;", [.q, .e, .semicolon], [.romaji("l"), .romaji("a"), .romaji("k"), .romaji("e")]),
             ("QES", [.q, .e, .s], [.romaji("l"), .romaji("a"), .romaji("k"), .romaji("a"), .romaji("s")]),
-            ("WU", [.w, .u], [.romaji("w"), .romaji("a"), .romaji("ltu")]),
+            ("WY", [.w, .y], [.romaji("w"), .romaji("a"), .romaji("ltu")]),
         ]
 
         for testCase in cases {

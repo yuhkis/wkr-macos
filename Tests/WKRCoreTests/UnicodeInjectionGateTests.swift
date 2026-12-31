@@ -2,7 +2,7 @@ import XCTest
 @testable import WKRCore
 
 // Synthetic rules for generic Unicode safety tests. These are not shipped layout rules.
-// P is a prefix only in this fixture; the published beta.5 layout has P = や.
+// P is a prefix only in this fixture; the beta.6 layout has P = ー.
 enum SyntheticSymbolRules {
     static let rules: [NormalizedRule] = WKRLayout.rules.filter { $0.input.first != .p } + [
         .init(id: "synthetic-arrow-down", input: [.p, .j], kana: "↓", romaji: "zj"),
