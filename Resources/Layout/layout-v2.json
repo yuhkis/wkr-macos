@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "name": "わから配列 v2",
-  "version": "2.0.0-beta.5",
+  "version": "2.0.0-beta.6",
   "status": "public-beta",
-  "description": "2.0.0-beta.5でDをた行、Fをな行へ入れ替えた。D/Fから始まる20規則を変更し、ほかの151規則は2.0.0-beta.4と同じ。版を固定して利用し、変更時は配列版を更新する。",
+  "description": "右手上段を Y っ、U ゆ、I よ、O や、P ー に変更。拗音・小書き・外来音も列ごと移動。",
   "rules": [
     {
       "id": "e-ka",
@@ -71,10 +71,10 @@
       "group": "kana"
     },
     {
-      "id": "ep-kya",
+      "id": "eo-kya",
       "keys": [
         "e",
-        "p"
+        "o"
       ],
       "output": "きゃ",
       "delivery": "romaji",
@@ -82,10 +82,10 @@
       "group": "kana"
     },
     {
-      "id": "eo-kyu",
+      "id": "eu-kyu",
       "keys": [
         "e",
-        "o"
+        "u"
       ],
       "output": "きゅ",
       "delivery": "romaji",
@@ -180,10 +180,10 @@
       "group": "kana"
     },
     {
-      "id": "sp-sha",
+      "id": "so-sha",
       "keys": [
         "s",
-        "p"
+        "o"
       ],
       "output": "しゃ",
       "delivery": "romaji",
@@ -191,10 +191,10 @@
       "group": "kana"
     },
     {
-      "id": "so-shu",
+      "id": "su-shu",
       "keys": [
         "s",
-        "o"
+        "u"
       ],
       "output": "しゅ",
       "delivery": "romaji",
@@ -289,10 +289,10 @@
       "group": "kana"
     },
     {
-      "id": "fp-nya",
+      "id": "fo-nya",
       "keys": [
         "f",
-        "p"
+        "o"
       ],
       "output": "にゃ",
       "delivery": "romaji",
@@ -300,10 +300,10 @@
       "group": "kana"
     },
     {
-      "id": "fo-nyu",
+      "id": "fu-nyu",
       "keys": [
         "f",
-        "o"
+        "u"
       ],
       "output": "にゅ",
       "delivery": "romaji",
@@ -398,10 +398,10 @@
       "group": "kana"
     },
     {
-      "id": "dp-cha",
+      "id": "do-cha",
       "keys": [
         "d",
-        "p"
+        "o"
       ],
       "output": "ちゃ",
       "delivery": "romaji",
@@ -409,10 +409,10 @@
       "group": "kana"
     },
     {
-      "id": "do-chu",
+      "id": "du-chu",
       "keys": [
         "d",
-        "o"
+        "u"
       ],
       "output": "ちゅ",
       "delivery": "romaji",
@@ -507,10 +507,10 @@
       "group": "kana"
     },
     {
-      "id": "gp-hya",
+      "id": "go-hya",
       "keys": [
         "g",
-        "p"
+        "o"
       ],
       "output": "ひゃ",
       "delivery": "romaji",
@@ -518,10 +518,10 @@
       "group": "kana"
     },
     {
-      "id": "go-hyu",
+      "id": "gu-hyu",
       "keys": [
         "g",
-        "o"
+        "u"
       ],
       "output": "ひゅ",
       "delivery": "romaji",
@@ -616,10 +616,10 @@
       "group": "kana"
     },
     {
-      "id": "vp-mya",
+      "id": "vo-mya",
       "keys": [
         "v",
-        "p"
+        "o"
       ],
       "output": "みゃ",
       "delivery": "romaji",
@@ -627,10 +627,10 @@
       "group": "kana"
     },
     {
-      "id": "vo-myu",
+      "id": "vu-myu",
       "keys": [
         "v",
-        "o"
+        "u"
       ],
       "output": "みゅ",
       "delivery": "romaji",
@@ -725,10 +725,10 @@
       "group": "kana"
     },
     {
-      "id": "rp-rya",
+      "id": "ro-rya",
       "keys": [
         "r",
-        "p"
+        "o"
       ],
       "output": "りゃ",
       "delivery": "romaji",
@@ -736,10 +736,10 @@
       "group": "kana"
     },
     {
-      "id": "ro-ryu",
+      "id": "ru-ryu",
       "keys": [
         "r",
-        "o"
+        "u"
       ],
       "output": "りゅ",
       "delivery": "romaji",
@@ -834,10 +834,10 @@
       "group": "kana"
     },
     {
-      "id": "wp-archaic-wi",
+      "id": "wo-archaic-wi",
       "keys": [
         "w",
-        "p"
+        "o"
       ],
       "output": "ゐ",
       "delivery": "romaji",
@@ -845,10 +845,10 @@
       "group": "kana"
     },
     {
-      "id": "wo-archaic-we",
+      "id": "wu-archaic-we",
       "keys": [
         "w",
-        "o"
+        "u"
       ],
       "output": "ゑ",
       "delivery": "romaji",
@@ -932,10 +932,10 @@
       "group": "kana"
     },
     {
-      "id": "ap-gya",
+      "id": "ao-gya",
       "keys": [
         "a",
-        "p"
+        "o"
       ],
       "output": "ぎゃ",
       "delivery": "romaji",
@@ -943,10 +943,10 @@
       "group": "kana"
     },
     {
-      "id": "ao-gyu",
+      "id": "au-gyu",
       "keys": [
         "a",
-        "o"
+        "u"
       ],
       "output": "ぎゅ",
       "delivery": "romaji",
@@ -1041,10 +1041,10 @@
       "group": "kana"
     },
     {
-      "id": "zp-ja",
+      "id": "zo-ja",
       "keys": [
         "z",
-        "p"
+        "o"
       ],
       "output": "じゃ",
       "delivery": "romaji",
@@ -1052,10 +1052,10 @@
       "group": "kana"
     },
     {
-      "id": "zo-ju",
+      "id": "zu-ju",
       "keys": [
         "z",
-        "o"
+        "u"
       ],
       "output": "じゅ",
       "delivery": "romaji",
@@ -1150,10 +1150,10 @@
       "group": "kana"
     },
     {
-      "id": "cp-dhi",
+      "id": "co-dhi",
       "keys": [
         "c",
-        "p"
+        "o"
       ],
       "output": "でぃ",
       "delivery": "romaji",
@@ -1161,10 +1161,10 @@
       "group": "kana"
     },
     {
-      "id": "co-dhu",
+      "id": "cu-dhu",
       "keys": [
         "c",
-        "o"
+        "u"
       ],
       "output": "でゅ",
       "delivery": "romaji",
@@ -1259,10 +1259,10 @@
       "group": "kana"
     },
     {
-      "id": "bp-bya",
+      "id": "bo-bya",
       "keys": [
         "b",
-        "p"
+        "o"
       ],
       "output": "びゃ",
       "delivery": "romaji",
@@ -1270,10 +1270,10 @@
       "group": "kana"
     },
     {
-      "id": "bo-byu",
+      "id": "bu-byu",
       "keys": [
         "b",
-        "o"
+        "u"
       ],
       "output": "びゅ",
       "delivery": "romaji",
@@ -1368,10 +1368,10 @@
       "group": "kana"
     },
     {
-      "id": "tp-pya",
+      "id": "to-pya",
       "keys": [
         "t",
-        "p"
+        "o"
       ],
       "output": "ぴゃ",
       "delivery": "romaji",
@@ -1379,10 +1379,10 @@
       "group": "kana"
     },
     {
-      "id": "to-pyu",
+      "id": "tu-pyu",
       "keys": [
         "t",
-        "o"
+        "u"
       ],
       "output": "ぴゅ",
       "delivery": "romaji",
@@ -1477,10 +1477,10 @@
       "group": "kana"
     },
     {
-      "id": "xp-thi",
+      "id": "xo-thi",
       "keys": [
         "x",
-        "p"
+        "o"
       ],
       "output": "てぃ",
       "delivery": "romaji",
@@ -1488,10 +1488,10 @@
       "group": "kana"
     },
     {
-      "id": "xo-thu",
+      "id": "xu-thu",
       "keys": [
         "x",
-        "o"
+        "u"
       ],
       "output": "てゅ",
       "delivery": "romaji",
@@ -1571,9 +1571,9 @@
       "group": "kana"
     },
     {
-      "id": "p-ya",
+      "id": "o-ya",
       "keys": [
-        "p"
+        "o"
       ],
       "output": "や",
       "delivery": "romaji",
@@ -1581,9 +1581,9 @@
       "group": "kana"
     },
     {
-      "id": "o-yu",
+      "id": "u-yu",
       "keys": [
-        "o"
+        "u"
       ],
       "output": "ゆ",
       "delivery": "romaji",
@@ -1611,9 +1611,9 @@
       "group": "kana"
     },
     {
-      "id": "u-small-tsu",
+      "id": "y-small-tsu",
       "keys": [
-        "u"
+        "y"
       ],
       "output": "っ",
       "delivery": "romaji",
@@ -1631,9 +1631,9 @@
       "group": "kana"
     },
     {
-      "id": "y-long",
+      "id": "p-long",
       "keys": [
-        "y"
+        "p"
       ],
       "output": "ー",
       "delivery": "romaji",
@@ -1716,10 +1716,10 @@
       "group": "kana"
     },
     {
-      "id": "qp-small-ya",
+      "id": "qo-small-ya",
       "keys": [
         "q",
-        "p"
+        "o"
       ],
       "output": "ゃ",
       "delivery": "romaji",
@@ -1727,10 +1727,10 @@
       "group": "kana"
     },
     {
-      "id": "qo-small-yu",
+      "id": "qu-small-yu",
       "keys": [
         "q",
-        "o"
+        "u"
       ],
       "output": "ゅ",
       "delivery": "romaji",
@@ -1830,11 +1830,11 @@
       "group": "kana"
     },
     {
-      "id": "wjp-vya",
+      "id": "wjo-vya",
       "keys": [
         "w",
         "j",
-        "p"
+        "o"
       ],
       "output": "ゔゃ",
       "delivery": "romaji",
@@ -1842,11 +1842,11 @@
       "group": "kana"
     },
     {
-      "id": "wjo-vyu",
+      "id": "wju-vyu",
       "keys": [
         "w",
         "j",
-        "o"
+        "u"
       ],
       "output": "ゔゅ",
       "delivery": "romaji",

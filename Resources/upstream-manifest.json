@@ -1,21 +1,21 @@
 {
   "upstream": "https://github.com/yuhkis/wkr-layout",
-  "revision": "137d3d6610501e98ff3aa417bb4313fd27d1bae3",
-  "importedOn": "2026-10-05",
-  "layoutVersion": "2.0.0-beta.5",
-  "practiceVersion": "0.5.1",
+  "revision": "125019cc5e171d3137dce9e758bf5d5b36da0906",
+  "importedOn": "2026-12-31",
+  "layoutVersion": "2.0.0-beta.6",
+  "practiceVersion": "0.6.0",
   "files": {
-    "data/layout-v2.json": "26cbcf15e75043e7cc258fdd022ec41c99bc3a5a5d66124cc29ca5d50ec9f32d",
-    "docs/layout-v2.md": "0792d4290fab018ba2e3e3fedf73862b4126c4c8023c6ce27e4ead443d44fece",
+    "data/layout-v2.json": "5c81587b85a7923d0f25bf0bd5c12fee3f56bc87c0b0eab405da9d22e25cf7dd",
+    "docs/layout-v2.md": "dcca33c61d08af6f4f81267b16aa97a3b6be7f650f624fba8e4c51c4f18f2461",
     "LICENSE": "07adc3a42bfbcc592316a5aead9f4b98ad2f85158fd76e7d8c49dd47c26bdae8",
-    "practice/index.html": "f39afcba091e6f135fe04066a518a495296622cc4e458f582aa54e5587a7368c",
+    "practice/index.html": "3ddba48bf6ddee72817758321c5d765a72ea1c6c3f4a71dee1fbbe4be1f88646",
     "practice/style.css": "574bbc2c661eeae03849bfe81eaf5bcca7244c0de946c8039bdeabb67a449bc7",
-    "practice/data.js": "8bf86b7bbe0ea84ff61a57e924541e17f80e45e5812e7fabd14bc75c34b3701b",
+    "practice/data.js": "e248aebb7c9c8d8fb2351da6ee1043bf4bcbd93aaac6f412fe2a7e2bbd9df20c",
     "practice/core.js": "ad6da97ca6b8ddcf48ae6036212cb56b5ba7be3f6e68aaa58dabaee9ea62c243",
     "practice/engine.js": "8a45c9a38584c08b7fea5f2ebf0c341fdfe7cc55b609f38240b14885583004ed",
     "practice/app.js": "eb5d156477d4013d1aa08004fac9e3057c5fe33b8a081eda3f3eaf262c309b0a",
-    "practice/README.md": "78753e23f0726446dc74934110004803fb06b2e83b2a8ed8b3d695bcf2582415",
-    "practice/VERSION": "aba951626c8690ce493cbc8f018205bb468003f61fbf00fd3d3c71cebabc0177",
-    "practice/lessons.json": "7090a679fb6f4e20351caea06a747888a9eb77782e12816d8f5493aad39c2102"
+    "practice/README.md": "514a0fa7786c41368cb42373e2c3a1e8636bce35356f55afc23969cb0dbb6ae1",
+    "practice/VERSION": "97a5d6e540a6120d09c39ddb667e0e8e2bac7fcc2ffef813b82e08fd60365bce",
+    "practice/lessons.json": "97d13ad14e21fccdbae9569f0af968105101691228d169e9bbec7adfbcc629ca"
   }
 }

@@ -1,12 +1,12 @@
 # macOSでの配列と綴り
 
-正本: [wkr-layout](https://github.com/yuhkis/wkr-layout)、固定commit `137d3d6610501e98ff3aa417bb4313fd27d1bae3`。
+正本: [wkr-layout](https://github.com/yuhkis/wkr-layout)、固定commit `125019cc5e171d3137dce9e758bf5d5b36da0906`。
 
 # わから配列 v2 配列表
 
-配列版 **2.0.0-beta.5**。`data/layout-v2.json` から生成。
+配列版 **2.0.0-beta.6**。`data/layout-v2.json` から生成。
 
-![わから配列 2.0.0-beta.5 のキー配置](images/keymap-v2.svg)
+![わから配列 2.0.0-beta.6 のキー配置](https://raw.githubusercontent.com/yuhkis/wkr-layout/125019cc5e171d3137dce9e758bf5d5b36da0906/docs/images/keymap-v2.svg)
 
 ## ひと目で
 
@@ -15,21 +15,21 @@
 
 | | 小指 | 薬指 | 中指 | 人差し指 | 人差し指 | 人差し指 | 人差し指 | 中指 | 薬指 | 小指 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 上段 | `Q` ぁ行 | `W` わ行 | `E` か行 | `R` ら行 | `T` ぱ行 | `Y` ー | `U` っ | `I` よ | `O` ゆ | `P` や |
+| 上段 | `Q` ぁ行 | `W` わ行 | `E` か行 | `R` ら行 | `T` ぱ行 | `Y` っ | `U` ゆ | `I` よ | `O` や | `P` ー |
 | 中段 | `A` が行 | `S` さ行 | `D` た行 | `F` な行 | `G` は行 | `H` あ | `J` う | `K` い | `L` お | `;` え |
 | 下段 | `Z` ざ行 | `X` ふぁ行 | `C` だ行 | `V` ま行 | `B` ば行 | `N` いぇ | `M` ん | `,` 、 | `.` 。 | `/` ？ |
 
-- `M` は ん、`U` は っ、`Y` は ー、`/` は ？、Shift+`/` は ・ です。`,` `.` は入力方式の句読点設定のまま通します。
+- `M` は ん、`Y` は っ、`P` は ー、`/` は ？、Shift+`/` は ・ です。`,` `.` は入力方式の句読点設定のまま通します。
 - `N` は単打で いぇ、行キーの後で ぇ の段です（`E N` きぇ、`S N` しぇ、`D N` ちぇ）。
-- 行キーの後に段キー（`H` `K` `J` `;` `L` `P` `O` `I` `N`）以外を打つと、行のあ段を確定してからそのキーの文字になります（`E M` かん、`E U` かっ、`E Y` かー）。
-  あ段のかなの直後に段キーのかなを続けるときは `H` を明示します（かい＝`E H K`、かや＝`E H P`）。
+- 行キーの後に段キー（`H` `K` `J` `;` `L` `O` `U` `I` `N`）以外を打つと、行のあ段を確定してからそのキーの文字になります（`E M` かん、`E Y` かっ、`E P` かー）。
+  あ段のかなの直後に段キーのかなを続けるときは `H` を明示します（かい＝`E H K`、かや＝`E H O`）。
 - 記号・矢印を出す規則はありません。IMEのかな漢字変換で入力します。
 
 ## 行と段の組み合わせ
 
 行キー（`W J` は ゔ の行で、3打鍵目で段を選ぶ）の後に段キーを打ちます。表は五十音の順です。
 
-| 行キー | 単打 | `H` あ段 | `K` い段 | `J` う段 | `;` え段 | `L` お段 | `P` ゃ | `O` ゅ | `I` ょ | `N` ぇ |
+| 行キー | 単打 | `H` あ段 | `K` い段 | `J` う段 | `;` え段 | `L` お段 | `O` ゃ | `U` ゅ | `I` ょ | `N` ぇ |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `E` | か | か | き | く | け | こ | きゃ | きゅ | きょ | きぇ |
 | `S` | さ | さ | し | す | せ | そ | しゃ | しゅ | しょ | しぇ |
@@ -58,8 +58,8 @@
 | `E J` | く | kana | ku |
 | `E ;` | け | kana | ke |
 | `E L` | こ | kana | ko |
-| `E P` | きゃ | kana | kya |
-| `E O` | きゅ | kana | kyu |
+| `E O` | きゃ | kana | kya |
+| `E U` | きゅ | kana | kyu |
 | `E I` | きょ | kana | kyo |
 | `E N` | きぇ | kana | kye |
 | `S` | さ | kana | sa |
@@ -68,8 +68,8 @@
 | `S J` | す | kana | su |
 | `S ;` | せ | kana | se |
 | `S L` | そ | kana | so |
-| `S P` | しゃ | kana | sha |
-| `S O` | しゅ | kana | shu |
+| `S O` | しゃ | kana | sha |
+| `S U` | しゅ | kana | shu |
 | `S I` | しょ | kana | sho |
 | `S N` | しぇ | kana | sye |
 | `F` | な | kana | na |
@@ -78,8 +78,8 @@
 | `F J` | ぬ | kana | nu |
 | `F ;` | ね | kana | ne |
 | `F L` | の | kana | no |
-| `F P` | にゃ | kana | nya |
-| `F O` | にゅ | kana | nyu |
+| `F O` | にゃ | kana | nya |
+| `F U` | にゅ | kana | nyu |
 | `F I` | にょ | kana | nyo |
 | `F N` | にぇ | kana | nye |
 | `D` | た | kana | ta |
@@ -88,8 +88,8 @@
 | `D J` | つ | kana | tu |
 | `D ;` | て | kana | te |
 | `D L` | と | kana | to |
-| `D P` | ちゃ | kana | tya |
-| `D O` | ちゅ | kana | tyu |
+| `D O` | ちゃ | kana | tya |
+| `D U` | ちゅ | kana | tyu |
 | `D I` | ちょ | kana | tyo |
 | `D N` | ちぇ | kana | tye |
 | `G` | は | kana | ha |
@@ -98,8 +98,8 @@
 | `G J` | ふ | kana | hu |
 | `G ;` | へ | kana | he |
 | `G L` | ほ | kana | ho |
-| `G P` | ひゃ | kana | hya |
-| `G O` | ひゅ | kana | hyu |
+| `G O` | ひゃ | kana | hya |
+| `G U` | ひゅ | kana | hyu |
 | `G I` | ひょ | kana | hyo |
 | `G N` | ひぇ | kana | hye |
 | `V` | ま | kana | ma |
@@ -108,8 +108,8 @@
 | `V J` | む | kana | mu |
 | `V ;` | め | kana | me |
 | `V L` | も | kana | mo |
-| `V P` | みゃ | kana | mya |
-| `V O` | みゅ | kana | myu |
+| `V O` | みゃ | kana | mya |
+| `V U` | みゅ | kana | myu |
 | `V I` | みょ | kana | myo |
 | `V N` | みぇ | kana | mye |
 | `R` | ら | kana | ra |
@@ -118,8 +118,8 @@
 | `R J` | る | kana | ru |
 | `R ;` | れ | kana | re |
 | `R L` | ろ | kana | ro |
-| `R P` | りゃ | kana | rya |
-| `R O` | りゅ | kana | ryu |
+| `R O` | りゃ | kana | rya |
+| `R U` | りゅ | kana | ryu |
 | `R I` | りょ | kana | ryo |
 | `R N` | りぇ | kana | rye |
 | `W` | わ | kana | wa |
@@ -128,8 +128,8 @@
 | `W J` | ゔ | kana | vu |
 | `W ;` | うぇ | kana | we |
 | `W L` | を | kana | wo |
-| `W P` | ゐ | kana | wyi |
-| `W O` | ゑ | kana | wye |
+| `W O` | ゐ | kana | wyi |
+| `W U` | ゑ | kana | wye |
 | `W I` | うぉ | kana | who |
 | `A` | が | kana | ga |
 | `A H` | が | kana | ga |
@@ -137,8 +137,8 @@
 | `A J` | ぐ | kana | gu |
 | `A ;` | げ | kana | ge |
 | `A L` | ご | kana | go |
-| `A P` | ぎゃ | kana | gya |
-| `A O` | ぎゅ | kana | gyu |
+| `A O` | ぎゃ | kana | gya |
+| `A U` | ぎゅ | kana | gyu |
 | `A I` | ぎょ | kana | gyo |
 | `A N` | ぎぇ | kana | gye |
 | `Z` | ざ | kana | za |
@@ -147,8 +147,8 @@
 | `Z J` | ず | kana | zu |
 | `Z ;` | ぜ | kana | ze |
 | `Z L` | ぞ | kana | zo |
-| `Z P` | じゃ | kana | zya |
-| `Z O` | じゅ | kana | zyu |
+| `Z O` | じゃ | kana | zya |
+| `Z U` | じゅ | kana | zyu |
 | `Z I` | じょ | kana | zyo |
 | `Z N` | じぇ | kana | zye |
 | `C` | だ | kana | da |
@@ -157,8 +157,8 @@
 | `C J` | づ | kana | du |
 | `C ;` | で | kana | de |
 | `C L` | ど | kana | do |
-| `C P` | でぃ | kana | deli |
-| `C O` | でゅ | kana | delyu |
+| `C O` | でぃ | kana | deli |
+| `C U` | でゅ | kana | delyu |
 | `C I` | どぅ | kana | dolu |
 | `C N` | ぢぇ | kana | dye |
 | `B` | ば | kana | ba |
@@ -167,8 +167,8 @@
 | `B J` | ぶ | kana | bu |
 | `B ;` | べ | kana | be |
 | `B L` | ぼ | kana | bo |
-| `B P` | びゃ | kana | bya |
-| `B O` | びゅ | kana | byu |
+| `B O` | びゃ | kana | bya |
+| `B U` | びゅ | kana | byu |
 | `B I` | びょ | kana | byo |
 | `B N` | びぇ | kana | bye |
 | `T` | ぱ | kana | pa |
@@ -177,8 +177,8 @@
 | `T J` | ぷ | kana | pu |
 | `T ;` | ぺ | kana | pe |
 | `T L` | ぽ | kana | po |
-| `T P` | ぴゃ | kana | pya |
-| `T O` | ぴゅ | kana | pyu |
+| `T O` | ぴゃ | kana | pya |
+| `T U` | ぴゅ | kana | pyu |
 | `T I` | ぴょ | kana | pyo |
 | `T N` | ぴぇ | kana | pye |
 | `X` | ふぁ | kana | fa |
@@ -187,8 +187,8 @@
 | `X J` | ふゅ | kana | fyu |
 | `X ;` | ふぇ | kana | fe |
 | `X L` | ふぉ | kana | fo |
-| `X P` | てぃ | kana | teli |
-| `X O` | てゅ | kana | telyu |
+| `X O` | てぃ | kana | teli |
+| `X U` | てゅ | kana | telyu |
 | `X I` | とぅ | kana | tolu |
 | `X N` | ふぇ | kana | fe |
 | `H` | あ | kana | a |
@@ -196,13 +196,13 @@
 | `J` | う | kana | u |
 | `;` | え | kana | e |
 | `L` | お | kana | o |
-| `P` | や | kana | ya |
-| `O` | ゆ | kana | yu |
+| `O` | や | kana | ya |
+| `U` | ゆ | kana | yu |
 | `I` | よ | kana | yo |
 | `N` | いぇ | kana | ye |
-| `U` | っ | kana | ltu |
+| `Y` | っ | kana | ltu |
 | `M` | ん | kana | nn |
-| `Y` | ー | kana | - |
+| `P` | ー | kana | - |
 | `/` | ？ | kana | ? |
 | `Shift+/` | ・ | kana | / |
 | `Q H` | ぁ | kana | la |
@@ -210,8 +210,8 @@
 | `Q J` | ぅ | kana | lu |
 | `Q ;` | ぇ | kana | le |
 | `Q L` | ぉ | kana | lo |
-| `Q P` | ゃ | kana | lya |
-| `Q O` | ゅ | kana | lyu |
+| `Q O` | ゃ | kana | lya |
+| `Q U` | ゅ | kana | lyu |
 | `Q I` | ょ | kana | lyo |
 | `Q` | ぁ | kana | la |
 | `Q W` | ゎ | kana | lwa |
@@ -220,8 +220,8 @@
 | `W J J` | ゔ | kana | vu |
 | `W J ;` | ゔぇ | kana | ve |
 | `W J L` | ゔぉ | kana | vo |
-| `W J P` | ゔゃ | kana | vya |
-| `W J O` | ゔゅ | kana | vyu |
+| `W J O` | ゔゃ | kana | vya |
+| `W J U` | ゔゅ | kana | vyu |
 | `W J I` | ゔょ | kana | vyo |
 
 句読点 `,` `.` と単独の括弧は入力方式の設定に従います。

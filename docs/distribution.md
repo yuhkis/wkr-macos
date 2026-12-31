@@ -1,18 +1,18 @@
 # ダウンロードしたアプリを使う
 
-今回の[公式Release](https://github.com/yuhkis/wkr-macos/releases/tag/v0.8.0-public.beta.8)から **WKRPublic.app（練習帳同梱）** をダウンロードできます。下表には別の配布候補も含みます。いずれもApple Silicon・macOS 14以降が対象で、利用者側のXcodeは不要です。配布するDMGと中のアプリは、本プロジェクト専用の自己署名証明書「WKR macOS Release」で署名しています。Appleの開発元証明（Developer ID）・公証はありません。公開済みのv0.8.0-public.beta.5まではad-hoc署名のZIPでした。
+今回の[公式Release](https://github.com/yuhkis/wkr-macos/releases/tag/v0.8.0-public.beta.9)から **WKRPublic.app（練習帳同梱）** をダウンロードできます。下表には別の配布候補も含みます。いずれもApple Silicon・macOS 14以降が対象で、利用者側のXcodeは不要です。配布するDMGと中のアプリは、本プロジェクト専用の自己署名証明書「WKR macOS Release」で署名しています。Appleの開発元証明（Developer ID）・公証はありません。公開済みのv0.8.0-public.beta.5まではad-hoc署名のZIPでした。
 
 | 製品 | アプリ版 | 対応配列 | アプリ / Bundle ID |
 | --- | --- | --- | --- |
 | WKR macOS v1 | 0.7.2 | 1.1.0 | WKRV1.app / io.github.yuhkis.wkr-macos.v1 |
-| WKR macOS v2 Public Beta | 0.8.0-public.beta.8 | 2.0.0-beta.5 | WKRPublic.app / io.github.yuhkis.wkr-macos.public |
-| わから配列 練習帳 | 0.5.1 | 2.0.0-beta.5 | WakaraPractice.app / io.github.yuhkis.wkr-practice |
+| WKR macOS v2 Public Beta | 0.8.0-public.beta.9 | 2.0.0-beta.6 | WKRPublic.app / io.github.yuhkis.wkr-macos.public |
+| わから配列 練習帳 | 0.6.0 | 2.0.0-beta.6 | WakaraPractice.app / io.github.yuhkis.wkr-practice |
 
-練習帳の教材はv2だけです。v1アプリにv2教材は同梱しません。v2アプリにも同じ練習帳0.5.1を同梱します。配列2.0.0-beta.5は D＝た行、F＝な行、M＝ん、U＝っ です。アプリ版と配列版はメニュー・練習画面・実行ファイルの `--version` で確認できます。
+練習帳の教材はv2だけです。v1アプリにv2教材は同梱しません。v2アプリにも同じ練習帳0.6.0を同梱します。配列2.0.0-beta.6は D＝た行、F＝な行、M＝ん、Y＝っ、U＝ゆ、I＝よ、O＝や、P＝ー です。アプリ版と配列版はメニュー・練習画面・実行ファイルの `--version` で確認できます。
 
 ## 入手と初回起動
 
-1. [v2の公式Release](https://github.com/yuhkis/wkr-macos/releases/tag/v0.8.0-public.beta.8)で、`<アプリ名>-<版>-arm64.dmg` と `SHA256SUMS` を同じフォルダへ取得します。
+1. [v2の公式Release](https://github.com/yuhkis/wkr-macos/releases/tag/v0.8.0-public.beta.9)で、`<アプリ名>-<版>-arm64.dmg` と `SHA256SUMS` を同じフォルダへ取得します。
 2. ターミナルでそのフォルダへ移り、`shasum -a 256 -c SHA256SUMS --ignore-missing` を実行して、DMGの行が `OK` になることを確認します。ハッシュは破損・取り違えの検査であり、開発元の証明ではありません。
 3. DMGを開きます。macOSが「“<DMG名>”は開いていません」と表示して止めたら、入手元とハッシュを確認してから「完了」を押し、システム設定 → プライバシーとセキュリティ →「このまま開く」を選び、確認画面でもう一度「このまま開く」を選びます。管理者のパスワードを求められます。
 4. アプリを隣の「Applications」へドラッグします。旧版があれば先に終了してから置き換えます。DMGにはLICENSEとこの説明（INSTALL.md）も入っています。
@@ -58,7 +58,7 @@ macOSの設定ドメインとApplication Supportのフォルダ名は上表のBu
 | v1 / v2の任意の日別キー頻度 | `~/Library/Application Support/<Bundle ID>/key-frequency.json`。既定オフ。終了後に対象アプリの `--key-frequency-reset` で現在の集計を削除。archiveは別途本人が確認して削除 |
 | macOS練習帳0.2.0以降の成績 | v2または練習専用の同フォルダ内 `practice-progress-v2.json`。画面から削除 |
 | 練習帳0.1.0の成績 | 旧 `practice-progress.json` は保持して自動移行しない。旧版の画面、または終了後にそのファイルだけを本人が削除 |
-| ブラウザ練習帳0.2.0以降の成績 | そのサイトのlocalStorage `wakara.practice.v2.<配列版>`（0.5.1は `wakara.practice.v2.2.0.0-beta.5`）。配列版が変わると別の保存先を使い、旧成績は保持します。画面またはブラウザのサイトデータ管理で削除 |
+| ブラウザ練習帳0.2.0以降の成績 | そのサイトのlocalStorage `wakara.practice.v2.<配列版>`（0.6.0は `wakara.practice.v2.2.0.0-beta.6`）。配列版が変わると別の保存先を使い、旧成績は保持します。画面またはブラウザのサイトデータ管理で削除 |
 
 頻度は暦日・規則表ID・論理キーとShiftごとの回数だけです。図で選ぶキーボードは表示用で、実際の打鍵元を識別しません。公開ZIPへ利用者の設定や保存データを入れません。
 
@@ -68,4 +68,4 @@ macOSの設定ドメインとApplication Supportのフォルダ名は上表のBu
 
 アンインストールは、本人が登録したログイン項目を解除し、アプリを終了してからアプリ本体をゴミ箱へ移します。変換アプリの入力監視・アクセシビリティの登録を削除します。成績は事前に画面から削除でき、設定・頻度も不要なら上表の**対象製品だけ**のApplication Supportと設定ドメインを確認して削除します。旧版やPrivateのデータは別です。配布アプリはログイン項目を自動登録しません。
 
-公開v2 beta.8では、専用の入力欄でタイムアウト後の変換再開を確認しました。今回の物理打鍵、ダウンロード後の起動許可、更新・アンインストールの実機確認範囲は[検証記録](https://github.com/yuhkis/wkr-macos/blob/v0.8.0-public.beta.8/docs/verification.md)を参照してください。
+公開v2 beta.8では、専用の入力欄でタイムアウト後の変換再開を確認しました。今回の物理打鍵、ダウンロード後の起動許可、更新・アンインストールの実機確認範囲は[検証記録](https://github.com/yuhkis/wkr-macos/blob/v0.8.0-public.beta.9/docs/verification.md)を参照してください。

@@ -5,7 +5,7 @@ final class LongVowelTrialTests: XCTestCase {
     func testRelocatedLongVowelAndMiddleDotAfterPendingKana() {
         for mode in [OutputMode.deferredRomaji, .prefixRomaji] {
             for rules in [WKRLayout.rules, WKRLayout.rulesWithoutSymbolLayer] {
-                for (key, expected) in [(PhysicalKey.y, "ka-"), (.slash, "ka?"), (.shiftedSlash, "ka/")] {
+                for (key, expected) in [(PhysicalKey.p, "ka-"), (.slash, "ka?"), (.shiftedSlash, "ka/")] {
                     let engine = WKRTransducer(mode: mode, rules: rules)
                     let results = [engine.process(.physical(.e)), engine.process(.physical(key))]
                     let actual = results.flatMap(\.actions).compactMap { action -> String? in
@@ -62,7 +62,7 @@ extension LongVowelTrialTests {
     func testLongVowelKeepsRewriteHistory() throws {
         let engine = WKRTransducer(mode: .prefixRomaji)
         var journal = EnglishFallbackJournal()
-        for key in [PhysicalKey.e, .k, .y] {
+        for key in [PhysicalKey.e, .k, .p] {
             let event = WKRInputEvent.physical(key)
             journal.record(event, result: engine.process(event), at: 1)
         }
