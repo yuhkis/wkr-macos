@@ -48,7 +48,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var setupWindow: SetupWindowController?
     private var practiceWindow: PracticeWindowController?
     private var tapStartedAt: TimeInterval?
-    private var userPaused = false
+    private let manualPause = ManualPause()
+    // A saved preference alone must not enable Resume during setup or practice.
+    private var userPaused: Bool { eventTapController != nil && manualPause.isPaused }
+    private var canTogglePause: Bool {
+        !isTerminatingFailClosed && lastPermissionState?.isGranted == true
+            && (userPaused || eventTapController?.isOperational == true)
+    }
     private var eventTapRetryTimer: Timer?
     private var permissionRecheckStarted: DispatchTime?
     private var predecessorWait: EventTapPredecessorWait?
@@ -187,6 +193,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
         refreshConversionContext()
 
+        guard !userPaused else { return }
         guard controller.start(permissionsGranted: permissions.isGranted) else {
             stopConversionForStartupRetry()
             startupRefused(.eventTap)
@@ -378,7 +385,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             NSWorkspace.shared.notificationCenter.removeObserver(applicationObserver)
         }
         if let peerObserver { NSWorkspace.shared.notificationCenter.removeObserver(peerObserver) }
-        eventTapController?.reset(.explicitStop)
         eventTapController?.stop()
         // Written after the tap is down, so the last flush cannot race a
         // keystroke still being counted.
@@ -512,6 +518,36 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         statusItemController.apply(ConversionMenuContent(status: status, inputSourceName: inputSourceName))
     }
 
+    private func togglePause() {
+        guard canTogglePause, let controller = eventTapController else { return }
+        if userPaused {
+            guard engineLease != nil, startupBlocker() == nil else {
+                terminateFailClosed(reason: "peer-engine")
+                return
+            }
+            let permissions = PermissionController.current()
+            lastPermissionState = permissions
+            guard permissions.isGranted else {
+                terminateFailClosed(reason: "permissions-revoked")
+                return
+            }
+            // No event is delivered until this main-loop action returns.
+            // Keep the pause on disk if the replacement tap cannot start.
+            guard manualPause.resume(start: { controller.start(permissionsGranted: permissions.isGranted) }) else {
+                showSetup(reason: "入力監視を再開できませんでした。一時停止を維持しています。メニューから「変換を再開」をもう一度選んでください。")
+                return
+            }
+            tapStartedAt = ProcessInfo.processInfo.systemUptime
+            setupWindow?.close()
+            if practiceWindow == nil { NSApp.setActivationPolicy(.accessory) }
+        } else {
+            controller.stop()
+            tapStartedAt = nil
+            manualPause.pause()
+        }
+        refreshConversionContext()
+    }
+
     /// Creates the menu bar item.
     ///
     /// Installed before the setup screen, so practice and quit remain available
@@ -533,14 +569,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
         controller.openPracticeRequested = { [weak self] in self?.openPractice() }
         controller.openSetupRequested = { [weak self] in self?.showSetup(reason: "権限を確認し、Apple日本語入力の『ひらがな』で使います。") }
-        controller.pauseRequested = { [weak self] in
-            guard let self, self.eventTapController?.isOperational == true else { return }
-            self.userPaused.toggle()
-            self.eventTapController?.reset(.explicitStop)
-            self.refreshConversionContext()
-        }
+        controller.pauseRequested = { [weak self] in self?.togglePause() }
         controller.pausedProvider = { [weak self] in self?.userPaused ?? false }
-        controller.canPauseProvider = { [weak self] in self?.eventTapController?.isOperational ?? false }
+        controller.canPauseProvider = { [weak self] in self?.canTogglePause ?? false }
         selectedKeymapPath = configuration.vialKeymapPath
         controller.openHeatmapRequested = { [weak self] in
             self?.openKeyFrequencyReport()
@@ -829,7 +860,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             window.practice = { [weak self] in self?.openPractice() }
             setupWindow = window
         }
-        setupWindow?.show(reason: reason, canStartConversion: configuration.action != .practice && predecessorWait == nil)
+        setupWindow?.show(reason: reason, canStartConversion: configuration.action != .practice && predecessorWait == nil && !userPaused)
     }
 
     private func openPractice() {

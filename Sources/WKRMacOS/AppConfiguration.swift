@@ -116,6 +116,7 @@ struct AppConfiguration {
     static let symbolLayerDefaultsKey = "SymbolLayer"
     static let keyFrequencyDefaultsKey = "KeyFrequencyLog"
     static let keyFrequencyRetentionDefaultsKey = "KeyFrequencyRetentionDays"
+    static let pauseDefaultsKey = "WKRPaused"
     static let eventTapStartupWaitDefaultsKey = "EventTapStartupWaitSeconds"
     static let vialKeymapPathDefaultsKey = "VialKeymapPath"
 
@@ -352,5 +353,28 @@ struct AppConfiguration {
             openReport: openReport,
             vialKeymapPath: vialKeymapPath
         )
+    }
+}
+
+/// Keep manual pause independent of transient input-source and permission changes.
+final class ManualPause {
+    private let defaults: UserDefaults
+    private(set) var isPaused: Bool
+
+    init(defaults: UserDefaults = .standard) {
+        self.defaults = defaults
+        isPaused = defaults.bool(forKey: AppConfiguration.pauseDefaultsKey)
+    }
+
+    func pause() {
+        isPaused = true
+        defaults.set(true, forKey: AppConfiguration.pauseDefaultsKey)
+    }
+
+    func resume(start: () -> Bool) -> Bool {
+        guard isPaused, start() else { return false }
+        isPaused = false
+        defaults.set(false, forKey: AppConfiguration.pauseDefaultsKey)
+        return true
     }
 }

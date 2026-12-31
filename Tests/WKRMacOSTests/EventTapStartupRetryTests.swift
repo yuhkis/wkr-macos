@@ -4,6 +4,23 @@ import WKRCore
 @testable import WKRMacOS
 
 final class EventTapStartupRetryTests: XCTestCase {
+    func testPauseSurvivesRelaunchAndFailedResume() throws {
+        let suite = UUID().uuidString
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let first = ManualPause(defaults: defaults)
+        XCTAssertFalse(first.isPaused)
+        first.pause()
+        let relaunched = ManualPause(defaults: defaults)
+        XCTAssertTrue(relaunched.isPaused)
+        XCTAssertFalse(relaunched.resume { false })
+        XCTAssertTrue(relaunched.isPaused)
+        XCTAssertTrue(ManualPause(defaults: defaults).isPaused)
+        XCTAssertTrue(relaunched.resume { true })
+        XCTAssertFalse(ManualPause(defaults: defaults).isPaused)
+        XCTAssertFalse(relaunched.resume { XCTFail("duplicate tap"); return true })
+    }
+
     func testPermissionDeadlineDoesNotTurnMenuIntoConversion() {
         let retry = EventTapStartupRetry(waitSeconds: 300)
         XCTAssertEqual(retry.next(afterFailureAt: 0), .relaunch(after: 3))
