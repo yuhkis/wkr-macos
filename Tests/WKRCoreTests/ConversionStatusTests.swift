@@ -118,10 +118,24 @@ final class ConversionStatusTests: XCTestCase {
                     applicationAllowed: true,
                     inputSourceMatches: true,
                     statusMenuOpen: menuOpen,
-                    userPaused: true
+                    userPaused: false
                 )
                 XCTAssertEqual(status, .notStarted)
                 XCTAssertEqual(ConversionStatusText.statusTitle(status), "待機中：変換は未開始")
+            }
+        }
+    }
+
+    func testManualPauseWithoutTapIsDistinctFromSetup() {
+        for menuOpen in [false, true] {
+            for permission in [nil, false, true] as [Bool?] {
+                let status = ConversionStatus.resolve(
+                    gateOpen: false, permissionsGranted: permission, tapOperational: false,
+                    secureInputEnabled: true, applicationAllowed: false, inputSourceMatches: false,
+                    statusMenuOpen: menuOpen, userPaused: true
+                )
+                XCTAssertEqual(status, permission == true ? .paused :
+                    (permission == false ? .waitingForPermissions : .notStarted))
             }
         }
     }

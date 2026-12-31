@@ -23,7 +23,7 @@ public enum ConversionStatus: String, Sendable, CaseIterable {
     case excludedApplication = "excluded-app"
     /// Some process in this login session holds Secure Event Input.
     case secureInput = "secure-input"
-    /// The user explicitly paused an operational conversion engine.
+    /// The engine is ready but the user has detached its tap.
     case paused
     /// The gate is shut with none of the reasons above set.
     case stopping
@@ -112,8 +112,9 @@ extension ConversionStatus {
         userPaused: Bool = false
     ) -> ConversionStatus {
         if permissionsGranted == false { return .waitingForPermissions }
-        guard permissionsGranted == true, tapOperational else { return .notStarted }
+        guard permissionsGranted == true else { return .notStarted }
         if userPaused { return .paused }
+        guard tapOperational else { return .notStarted }
         if secureInputEnabled { return .secureInput }
         if !applicationAllowed { return .excludedApplication }
         if !inputSourceMatches { return .inputSourceMismatch }

@@ -118,7 +118,7 @@ final class EventTapController {
     }
 
     func start(permissionsGranted: Bool) -> Bool {
-        guard permissionsGranted else { return false }
+        guard permissionsGranted, eventTap == nil, runLoopSource == nil else { return false }
         self.permissionsGranted = true
 
         var types: [CGEventType] = [
@@ -156,6 +156,7 @@ final class EventTapController {
             return false
         }
         guard let source = CFMachPortCreateRunLoopSource(kCFAllocatorDefault, tap, 0) else {
+            CFMachPortInvalidate(tap)
             return false
         }
 
@@ -163,28 +164,26 @@ final class EventTapController {
         runLoopSource = source
         CFRunLoopAddSource(CFRunLoopGetMain(), source, .commonModes)
         CGEvent.tapEnable(tap: tap, enable: true)
+        hasHandledKey = false
         tapOperational = true
         return true
     }
 
     func stop() {
-        transducer.reset()
-        englishFallbackJournal.clear()
-        unicodeInjectionGate.clear()
-        eisuIsHeld = false
-        cancelEisuBurst()
         tapOperational = false
-        contextIsCurrent = false
+        invalidateContext(.explicitStop)
         permissionsGranted = false
+        // Remove the source before disabling the tap. A manual disable can
+        // otherwise reach the failure handler as tapDisabledByUserInput.
         if let runLoopSource {
             CFRunLoopRemoveSource(CFRunLoopGetMain(), runLoopSource, .commonModes)
         }
         if let eventTap {
             CGEvent.tapEnable(tap: eventTap, enable: false)
+            CFMachPortInvalidate(eventTap)
         }
         runLoopSource = nil
         eventTap = nil
-        suppressedKeyUps.removeAll()
     }
 
     func applyContext(
@@ -265,14 +264,13 @@ final class EventTapController {
             return Unmanaged.passUnretained(event)
         }
 
+        guard tapOperational else { return Unmanaged.passUnretained(event) }
         if type == .tapDisabledByTimeout || type == .tapDisabledByUserInput {
             let reason = type == .tapDisabledByUserInput ? "user-input" : "timeout"
             failClosed(reason: "event-tap-disabled-\(reason)")
             AppLog.logger.error("event-tap-disabled type=\(type.rawValue, privacy: .public) action=fail-closed")
             return Unmanaged.passUnretained(event)
         }
-
-        guard tapOperational else { return Unmanaged.passUnretained(event) }
 
         if type == .leftMouseDown || type == .rightMouseDown || type == .otherMouseDown {
             reset(.mouse)
